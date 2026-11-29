@@ -475,7 +475,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Save & Exit
+  m_text: Exit
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: b694de8a133a3c44a8d5949829787aab, type: 2}
   m_sharedMaterial: {fileID: -4405595342816218284, guid: b694de8a133a3c44a8d5949829787aab, type: 2}
@@ -1635,10 +1635,10 @@ RectTransform:
   - {fileID: 9018353231342652706}
   m_Father: {fileID: 7132822679242626787}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0}
-  m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: -109.9, y: -92}
-  m_SizeDelta: {x: 200, y: -370}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 218.9, y: 57}
+  m_SizeDelta: {x: 200, y: 33}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &6128482390216472731
 MonoBehaviour:

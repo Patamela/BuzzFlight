@@ -10,7 +10,7 @@ public class LevelSelector : MonoBehaviour
         int unlockedLevel = PlayerPrefs.GetInt("UnlockedLevel", 1);
 
         // Get the Layout Group gameObject with all the levels buttons
-        Transform levels = transform.GetChild(5);
+        Transform levels = transform.GetChild(3);
 
         for(int i=0; i<levels.childCount; i++)
         {

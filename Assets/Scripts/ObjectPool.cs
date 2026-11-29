@@ -3,7 +3,8 @@ using Unity.VisualScripting;
 using UnityEngine;
 
 public class ObjectPool : MonoBehaviour
-{
+{   
+    [Header("Pool Settings")]
     [SerializeField] private GameObject objectPrefab;
     [SerializeField] private int poolSize = 10;
 
@@ -34,6 +35,12 @@ public class ObjectPool : MonoBehaviour
     {
         // Instatiate a new object from the prefab
         GameObject newObject = Instantiate(objectPrefab);
+
+        if(newObject.tag == "Enemy") 
+        {
+            newObject.GetComponent<EnemyManager>().Initialize();
+        }
+
         // Set the new object to inactivate and add it to the pool list
         newObject.SetActive(false);
         
@@ -54,6 +61,11 @@ public class ObjectPool : MonoBehaviour
         if(theObject == null)
         {
             theObject = CreateNewObject();
+        }
+
+        if (theObject.CompareTag("Enemy"))
+        {
+            theObject.GetComponent<EnemyHealth>().ResetHealth();
         }
 
         theObject.SetActive(true);

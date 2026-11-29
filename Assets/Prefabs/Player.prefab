@@ -6941,6 +6941,7 @@ GameObject:
   - component: {fileID: 3577048243244497915}
   - component: {fileID: 2391518449420798133}
   - component: {fileID: 2904852875186167843}
+  - component: {fileID: -9123565767974152450}
   - component: {fileID: 8540235480581429839}
   m_Layer: 7
   m_Name: Player
@@ -7034,6 +7035,7 @@ MonoBehaviour:
   blinkInterval: 0.1
   damageColor: {r: 1, g: 0.25, b: 0.25, a: 1}
   deadParticle: {fileID: 4500074914848066801}
+  deathAudioClip: {fileID: 8300000, guid: 8fe0878c622248b4a9679789670ed111, type: 3}
 --- !u!114 &2500267429060622327
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7203,8 +7205,8 @@ MonoBehaviour:
   dashDistance: 5
   dashDuration: 0.5
   maxCooldown: 5
-  thrustParticleSystem: {fileID: 2905651132295377997}
-  thrustAudioClip: {fileID: 0}
+  buzzingParticleSystem: {fileID: 2905651132295377997}
+  buzzingAudioClip: {fileID: 8300000, guid: d5bfcab9c103d39408699422f9cd06e5, type: 3}
 --- !u!114 &3577048243244497915
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7249,8 +7251,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3b82f655cef424341b68e4ceaccc362b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CollisionManager
-  landingAudioClip: {fileID: 8300000, guid: 03fec49d73da54246a69caa655bbf797, type: 3}
-  landingParticleSystem: {fileID: 1855907843479886466}
+  victoryAudioClip: {fileID: 8300000, guid: 6187329a139724e4e93dcc40190cc4f5, type: 3}
+  pointAudioClip: {fileID: 8300000, guid: ce2d79f45f567784ca8f88579f57a55d, type: 3}
+  victoryParticleSystem: {fileID: 1855907843479886466}
+--- !u!114 &-9123565767974152450
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3719866038142057735}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a7cfaeb3e1f89dc42a05a2c053f9236e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerSpawn
 --- !u!82 &8540235480581429839
 AudioSource:
   m_ObjectHideFlags: 0
@@ -7260,7 +7275,7 @@ AudioSource:
   m_GameObject: {fileID: 3719866038142057735}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: -8814290458372402920, guid: 57a3157147f4ef843a2b9a000014598d, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 1

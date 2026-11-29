@@ -12,7 +12,6 @@ public class UIGameplay : MonoBehaviour
     [SerializeField] private InputAction pause;
 
     [Header("UI")]
-    [SerializeField] private int levelId;
     [SerializeField] private List<GameObject> hearts;
     [SerializeField] private Image[] ammunition;
     [SerializeField] private TextMeshProUGUI timeDash;
@@ -57,6 +56,9 @@ public class UIGameplay : MonoBehaviour
         UpdateScore();
     }
 
+    /// <summary>
+    /// Toggles the pause state of the game when the pause input action is triggered.
+    /// </summary>
     void TogglePause()
     {
         if (pause.WasPressedThisFrame())
@@ -68,6 +70,9 @@ public class UIGameplay : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Updates the heart icons on the UI to reflect the player's current health.
+    /// </summary>
     void DrawHearts()
     {
         for(int i=0; i < playerHealth.MaxLives; i++)
@@ -76,6 +81,9 @@ public class UIGameplay : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Updates the ammunition icons on the UI to reflect the player's current ammo count.
+    /// </summary>
     void DrawAmmunition()
     {
         for(int i=0; i < ammunition.Length; i++)
@@ -85,6 +93,10 @@ public class UIGameplay : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Updates the dash cooldown timer on the UI and 
+    /// adjusts the dash icon's transparency based on whether the dash is available or on cooldown.
+    /// </summary>
     void UpdateDash()
     {
         timeDash.text = playerMovement.CoolDownTimer.ToString("0s");
@@ -92,6 +104,9 @@ public class UIGameplay : MonoBehaviour
         else dashIcon.color = new Color(dashIcon.color.r, dashIcon.color.g, dashIcon.color.b, 0.50f);
     }
     
+    /// <summary>
+    /// Updates the score display on the UI to reflect the player's current score stored in PlayerPrefs.
+    /// </summary>
     void UpdateScore()
     {   
         int score = PlayerPrefs.GetInt("MaxScore");
@@ -112,6 +127,7 @@ public class UIGameplay : MonoBehaviour
 
     public void SaveExit()
     {   
+        Time.timeScale = 1f;
         //TODO save de progress
         SceneManager.LoadScene("SelectionLevel");
     }

@@ -4,18 +4,26 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 
 public class PlayerHealth : MonoBehaviour
-{
+{   
+    [Header("Health Settings")]
     [SerializeField] int lives = 3;
+
+    [Header("Invulnerability Settings")]
     [SerializeField] private float invulnerableDuration = 1f;
     [SerializeField] private float blinkInterval = 0.1f;
     [SerializeField] private Color damageColor = new Color(1f, 0.25f, 0.25f);
+    
+    [Header("Death Settings")]
     [SerializeField] private ParticleSystem deadParticle;
+    [SerializeField] private AudioClip deathAudioClip;
 
     Vector3 spawnPoint;
     PlayerShooting playerShooting;
 
     Renderer[] bodyRenderers;
     MaterialPropertyBlock tintBlock;
+
+    AudioSource audioSource;
 
     int currentLives;
     bool isVulnerable = true;
@@ -43,7 +51,8 @@ public class PlayerHealth : MonoBehaviour
     }
 
     void Awake()
-    {
+    {   
+        audioSource = GetComponent<AudioSource>();
         playerShooting = GetComponent<PlayerShooting>();
 
         dead = false;
@@ -64,11 +73,31 @@ public class PlayerHealth : MonoBehaviour
         spawnPoint = transform.position;
     }
 
+    /// <summary>
+    /// Initializes the player's spawn point.
+    /// </summary>
+    /// <param name="position"></param>
+    public void InitializeSpawn(Vector3 position)
+    {
+        spawnPoint = position;
+        transform.position = position;
+    }
+
+    /// <summary>
+    /// Sets a new spawn point for the player, which will be used when the player respawns after death.
+    /// </summary>
+    /// <param name="newSpawnpoint"></param>
     public void SetSpawnPoint(Vector3 newSpawnpoint)
     {
         spawnPoint = newSpawnpoint;
     }
 
+    /// <summary>
+    ///  Reduces the player's health by the specified damage amount, 
+    /// triggers invulnerability and visual feedback, 
+    /// and handles player death if health reaches zero.
+    /// </summary>
+    /// <param name="damage"></param>
     public void LoseHealth(int damage = 1)
     {
         if(!isVulnerable) return;
@@ -78,11 +107,16 @@ public class PlayerHealth : MonoBehaviour
         if(dead)
         {
             deadParticle.Play();
+            audioSource.PlayOneShot(deathAudioClip);
             Invoke(nameof(GameOver),delay);
         }
         if(isVulnerable) StartCoroutine(Invulnerable());
     }
 
+    /// <summary>
+    /// Handles the player's death sequence, resetting health and ammo, 
+    /// and repositioning the player to the last spawn point.
+    /// </summary>
     private void GameOver()
     {   
         playerShooting.CurrentAmmo = playerShooting.MaxAmmo;
@@ -90,11 +124,18 @@ public class PlayerHealth : MonoBehaviour
         transform.position = spawnPoint;
     }
     
+    /// <summary>
+    /// Restores the player's health to its maximum value.
+    /// </summary>
     public void RecoverHealth()
     {
         CurrentLives = MaxLives;
     }
 
+    /// <summary>
+    /// Makes the player invulnerable for a specified duration.
+    /// </summary>
+    /// <returns></returns>
     IEnumerator Invulnerable()
     {
         float elapsed = 0f;

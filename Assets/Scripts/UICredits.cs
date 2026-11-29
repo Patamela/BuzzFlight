@@ -14,6 +14,10 @@ public class UICredits : MonoBehaviour
         ScrollCredits();    
     }
 
+    /// <summary>
+    /// Animates the credits text to scroll vertically over a specified duration, 
+    /// creating a smooth scrolling effect for the credits display.
+    /// </summary>
     private void ScrollCredits()
     {
         scrollTween = textsCredits.transform

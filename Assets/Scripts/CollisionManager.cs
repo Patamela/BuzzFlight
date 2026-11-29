@@ -5,10 +5,11 @@ using UnityEngine.SceneManagement;
 public class CollisionManager : MonoBehaviour
 {
     [Header("Audio Settings")]
-    [SerializeField] private AudioClip landingAudioClip;
+    [SerializeField] private AudioClip victoryAudioClip;
+    [SerializeField] private AudioClip pointAudioClip;
 
     [Header("Particle System")]
-    [SerializeField] private ParticleSystem landingParticleSystem;
+    [SerializeField] private ParticleSystem victoryParticleSystem;
 
     AudioSource audioSource;
     PlayerHealth playerHealth;
@@ -33,9 +34,6 @@ public class CollisionManager : MonoBehaviour
 
         switch (collision.gameObject.tag)
         {
-            case "Start":
-                Debug.Log("LaunchPad Collision Detected");
-                break;
             case "Enemy":
                 ManageEnemyCollision(collision);
                 break;
@@ -70,17 +68,24 @@ public class CollisionManager : MonoBehaviour
 
     void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("Point"))
+
+        switch (other.tag)
         {
-            int currentScore = PlayerPrefs.GetInt("MaxScore") + 100;
-            PlayerPrefs.SetInt("MaxScore", currentScore);
-            Destroy(other.gameObject);
+            case "Finish":
+                ManageCollision(victoryAudioClip, victoryParticleSystem);
+                break;
+            case "Point":
+                audioSource.PlayOneShot(pointAudioClip);
+                int currentScore = PlayerPrefs.GetInt("MaxScore") + 100;
+                PlayerPrefs.SetInt("MaxScore", currentScore);
+                Destroy(other.gameObject);
+                break;
+            case "Explosion":
+                playerHealth.LoseHealth();
+                break;
+            default:
+                break;
         }
-
-        if(other.CompareTag("Finish")) ManageCollision(landingAudioClip, landingParticleSystem);
-
-        if(!other.CompareTag("Explosion")) return;
-        playerHealth.LoseHealth();
     }
 
     /// <summary>

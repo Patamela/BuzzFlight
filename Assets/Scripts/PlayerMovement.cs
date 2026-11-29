@@ -24,10 +24,10 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] float maxCooldown = 10f;
 
     [Header("Particle Systems")]
-    [SerializeField] private ParticleSystem thrustParticleSystem;
+    [SerializeField] private ParticleSystem buzzingParticleSystem;
     
     [Header("Audio Settings")]
-    [SerializeField] private AudioClip thrustAudioClip;
+    [SerializeField] private AudioClip buzzingAudioClip;
     
     Rigidbody rb;
     AudioSource audioSource;
@@ -53,7 +53,7 @@ public class PlayerMovement : MonoBehaviour
     void Start()
     {
         rb = GetComponent<Rigidbody>();
-        //audioSource = GetComponent<AudioSource>();
+        audioSource = GetComponent<AudioSource>();
         playerShooting = GetComponent<PlayerShooting>();
         playerHealth = GetComponent<PlayerHealth>();
         CoolDownTimer = maxCooldown;
@@ -72,6 +72,11 @@ public class PlayerMovement : MonoBehaviour
         }
     }
 
+
+    /// <summary>
+    /// Processes the dash input action, initiating a dash if the conditions are met 
+    /// (cooldown timer is zero and the player is not already dashing).
+    /// </summary>
     private void ProcessDash()
     {   
         CoolDownTimer -= Time.deltaTime;
@@ -83,6 +88,11 @@ public class PlayerMovement : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Performs the dash movement by moving the player to a target position over a specified duration,
+    /// making the player invulnerable during the dash, and resetting the cooldown timer afterward.
+    /// </summary>
+    /// <returns></returns>
     private IEnumerator DoDash()
     {      
         Vector3 targetPosition = rb.position + Vector3.right * dashDistance;
@@ -135,7 +145,7 @@ public class PlayerMovement : MonoBehaviour
 
     private void StopThrusting()
     {
-        thrustParticleSystem.Stop();
+        buzzingParticleSystem.Stop();
         if(audioSource!=null)audioSource.Stop();
     }
 
@@ -143,14 +153,14 @@ public class PlayerMovement : MonoBehaviour
     {
         rb.AddRelativeForce(Vector3.up * moveForce);
 
-        if (!thrustParticleSystem.isPlaying)
+        if (!buzzingParticleSystem.isPlaying)
         {
-            thrustParticleSystem.Play();
+            buzzingParticleSystem.Play();
         }
 
-        /*if (!audioSource.isPlaying)
+        if (!audioSource.isPlaying)
         {   
-            if(thrustAudioClip!=null)  audioSource.PlayOneShot(thrustAudioClip);
-        }*/
+            if(buzzingAudioClip!=null)  audioSource.PlayOneShot(buzzingAudioClip);
+        }
     }
 }

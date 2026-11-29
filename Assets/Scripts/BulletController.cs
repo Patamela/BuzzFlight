@@ -3,15 +3,19 @@ using UnityEngine;
 public class BulletController : MonoBehaviour
 {
     [Header("Bullet Settings")]
-    [SerializeField] private float bulletLifeTime = 1f;
+    [SerializeField] private float bulletLifeTime = 1f;   
 
-    [Header("Particle System")]
-    [SerializeField] private ParticleSystem bulletImpactParticleSystem;
-    
+    [Header("Audio Settings")]
+    [SerializeField] private AudioClip explosiveSound;
 
     EnemyHealth enemyHealth;
     ExplosiveObject explosiveObject;
-    PlayerHealth playerHealth;
+    AudioSource audioSource;
+
+    void Awake()
+    {
+        audioSource = GetComponent<AudioSource>();
+    }
 
     void OnEnable()
     {   
@@ -34,33 +38,18 @@ public class BulletController : MonoBehaviour
         switch (other.tag)
         {
             case "Enemy":
-                ActivateImpactParticleSystem();
                 enemyHealth = other.GetComponent<EnemyHealth>();
                 if(enemyHealth != null) enemyHealth.LoseHealth();
                 break;
             case "Explosive":
-                ActivateImpactParticleSystem();
                 explosiveObject = other.GetComponent<ExplosiveObject>();
-                if(explosiveObject != null) explosiveObject.Detonate();
-                break;
-            case "Player":
-                ActivateImpactParticleSystem();
-                /*playerHealth = other.GetComponent<PlayerHealth>();
-                playerHealth.LoseHealth(enemyManager.GetDamage());*/
-                break;
-            case "Obstacle":
-                ActivateImpactParticleSystem();
-                break;
-            case "Explosion":
-                ActivateImpactParticleSystem();
+                if(explosiveObject != null){
+                    audioSource.PlayOneShot(explosiveSound);
+                    explosiveObject.Detonate();
+                }
                 break;
             default:
                 break;
         }
-    }
-
-    private void ActivateImpactParticleSystem()
-    {
-        bulletImpactParticleSystem.Play();
     }
 }

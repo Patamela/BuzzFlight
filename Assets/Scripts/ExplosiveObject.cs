@@ -14,11 +14,15 @@ public class ExplosiveObject : MonoBehaviour
 
     int damageExplosive = 2;
 
+    /// <summary>
+    /// Detonates the explosive object, applying damage to any player or enemy within the explosion radius.
+    /// </summary>
     public void Detonate()
     {   
         
         StartCoroutine(ExplosionParticles());
 
+        // Detects all colliders within the explosion radius that belong to the player layer
         Collider[] playerCollider = Physics.OverlapSphere(transform.position, explosionRadius, playerLayer);
 
         foreach(Collider hit in playerCollider)
@@ -45,6 +49,10 @@ public class ExplosiveObject : MonoBehaviour
         
     }
 
+    /// <summary>
+    /// Plays the explosion particle effect and destroys the explosive object after a short delay.
+    /// </summary>
+    /// <returns></returns>
     IEnumerator ExplosionParticles()
     {   
         explosiveParticle.Play();

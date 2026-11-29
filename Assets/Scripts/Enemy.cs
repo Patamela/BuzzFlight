@@ -14,6 +14,7 @@ public class Enemy : MonoBehaviour
     [SerializeField] private float floatingDuration = 1f;
 
     private Transform playerTransform;
+    private EnemyHealth enemyHealth;
 
     private Vector3 startPosition;
     private Tween floatingTween;
@@ -30,7 +31,7 @@ public class Enemy : MonoBehaviour
     private void Start()
     {
         playerTransform = GameObject.FindGameObjectWithTag("Player").transform;
-
+        enemyHealth = GetComponent<EnemyHealth>();
         startPosition = transform.position;
 
         StartFloating();
@@ -39,6 +40,7 @@ public class Enemy : MonoBehaviour
 
     void Update()
     {
+        if (enemyHealth.IsDied) return;
         
         float distanceToPlayer = Vector3.Distance(transform.position, playerTransform.position);
 
@@ -50,6 +52,11 @@ public class Enemy : MonoBehaviour
         {
             ReturnToStartPosition();
         }        
+    }
+
+    public void StopEnemy()
+    {
+        floatingTween.Kill();
     }
 
     private void OnDrawGizmosSelected()

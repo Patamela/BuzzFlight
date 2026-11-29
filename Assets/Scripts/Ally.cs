@@ -66,6 +66,10 @@ public class Ally : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Moves the ally to follow the player at a specified offset. 
+    /// The ally will move towards the player's position while maintaining a vertical offset.
+    /// </summary>
     private void FollowPlayer()
     {
         Vector3 targetPosition = playerTransform.position + Vector3.up * offset;
@@ -90,6 +94,10 @@ public class Ally : MonoBehaviour
         enemies.Remove(other.transform);
     }
 
+    /// <summary>
+    /// Continuously attacks the closest enemy in range at a specified rate.
+    /// </summary>
+    /// <returns></returns>
     IEnumerator AttackEnemies()
     {   
         while (true)
@@ -108,6 +116,10 @@ public class Ally : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Finds and returns the closest enemy from the list of detected enemies.
+    /// </summary>
+    /// <returns></returns>
     private Transform GetClosestsEnemy()
     {
         Transform closest = null;
@@ -126,6 +138,13 @@ public class Ally : MonoBehaviour
         return closest;
     }
 
+    /// <summary>
+    /// Shoots a bullet towards the specified target. 
+    /// The bullet is retrieved from an object pool, 
+    /// positioned at the bullet spawn point, 
+    /// and given a velocity towards the target.
+    /// </summary>
+    /// <param name="target"></param>
     void Shoot(Transform target)
     {
         GameObject bullet = bulletPool.GetObjectFromPool();
@@ -141,6 +160,11 @@ public class Ally : MonoBehaviour
         bulletRigidbody.linearVelocity = direction * bulletSpeed;
     }
 
+    /// <summary>
+    /// Moves the ally to the player's position with a vertical offset,
+    /// then starts following the player for a specified duration before destroying the ally object.
+    /// </summary>
+    /// <returns></returns>
     IEnumerator JoinToTeam()
     {
         Vector3 targetPosition = playerTransform.position + Vector3.up * offset;
@@ -161,6 +185,9 @@ public class Ally : MonoBehaviour
         Destroy(gameObject);
     }
 
+    /// <summary>
+    /// Starts the floating animation for the ally, moving it up and down in a loop to create a floating effect.
+    /// </summary>
     private void StartFloting()
     {
         floatingTween = transform.DOMoveY(startPosition.y + floatingHeight, floatingDuration)
