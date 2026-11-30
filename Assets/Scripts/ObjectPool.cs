@@ -36,11 +36,6 @@ public class ObjectPool : MonoBehaviour
         // Instatiate a new object from the prefab
         GameObject newObject = Instantiate(objectPrefab);
 
-        if(newObject.tag == "Enemy") 
-        {
-            newObject.GetComponent<EnemyManager>().Initialize();
-        }
-
         // Set the new object to inactivate and add it to the pool list
         newObject.SetActive(false);
         

@@ -53,7 +53,7 @@ public class PlayerMovement : MonoBehaviour
     void Start()
     {
         rb = GetComponent<Rigidbody>();
-        audioSource = GetComponent<AudioSource>();
+        audioSource = GetComponents<AudioSource>()[0];
         playerShooting = GetComponent<PlayerShooting>();
         playerHealth = GetComponent<PlayerHealth>();
         CoolDownTimer = maxCooldown;

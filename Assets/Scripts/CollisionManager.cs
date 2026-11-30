@@ -22,7 +22,7 @@ public class CollisionManager : MonoBehaviour
 
     void Start()
     {
-        audioSource = GetComponent<AudioSource>();
+        audioSource = GetComponents<AudioSource>()[2];
         playerHealth = GetComponent<PlayerHealth>();
         playerShooting = GetComponent<PlayerShooting>();
         playerMovement = GetComponent<PlayerMovement>();

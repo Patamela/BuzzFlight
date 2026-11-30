@@ -11,12 +11,16 @@ public class EnemyManager : MonoBehaviour
         enemyHealth = GetComponent<EnemyHealth>();
     }
 
+    void Start()
+    {
+        Initialize();
+    }
+
     /// <summary>
     /// Initializes the enemy's health based on the data provided in the EnemyData scriptable object.
     /// </summary>
     public void Initialize()
     {
-        Debug.Log($"Enemy: {enemyData.enemyName} | Health from Data: {enemyData.Health}");
         enemyHealth.InitializeHealth(enemyData.Health);
     }
 

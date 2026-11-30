@@ -52,7 +52,7 @@ public class PlayerHealth : MonoBehaviour
 
     void Awake()
     {   
-        audioSource = GetComponent<AudioSource>();
+        audioSource = GetComponents<AudioSource>()[1];
         playerShooting = GetComponent<PlayerShooting>();
 
         dead = false;
@@ -100,15 +100,23 @@ public class PlayerHealth : MonoBehaviour
     /// <param name="damage"></param>
     public void LoseHealth(int damage = 1)
     {
-        if(!isVulnerable) return;
+        if(!isVulnerable || dead) return;
 
         CurrentLives -= damage;
 
-        if(dead)
+        if(CurrentLives <= 0)
         {
             deadParticle.Play();
-            audioSource.PlayOneShot(deathAudioClip);
+            if (deathAudioClip != null && audioSource != null)
+            {
+                audioSource.PlayOneShot(deathAudioClip);
+            }
+            else
+            {
+                Debug.LogError("Falta asignar DeathAudioClip o AudioSource");
+            }
             Invoke(nameof(GameOver),delay);
+            return;
         }
         if(isVulnerable) StartCoroutine(Invulnerable());
     }
@@ -122,6 +130,10 @@ public class PlayerHealth : MonoBehaviour
         playerShooting.CurrentAmmo = playerShooting.MaxAmmo;
         CurrentLives = MaxLives;
         transform.position = spawnPoint;
+        dead = false;
+        isVulnerable = true;
+
+        ClearTint();
     }
     
     /// <summary>
@@ -158,8 +170,6 @@ public class PlayerHealth : MonoBehaviour
         }
 
         ClearTint();
-
-        if (CurrentLives <= 0) dead = true;
 
         isVulnerable = true;
     }
