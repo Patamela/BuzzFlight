@@ -26,7 +26,15 @@ However, the journey is not easy. Along the way, you will encounter dangerous en
 
 ## Screenshots
 
+<div align="center">
 
+  <img src="https://github.com/user-attachments/assets/1c1e25fb-cc2b-40a7-99f8-6d36bc3f443e" width="100%" alt="Main Menu BuzzFlight">
+
+  <br><br>
+
+  <img src="https://github.com/user-attachments/assets/26be5985-3e90-48c8-ae28-fce0a0d73d03" width="35%" alt="Level1 BuzzFlight">
+
+</div>
 
 ## Play the Game
 
