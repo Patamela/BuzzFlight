@@ -33,9 +33,16 @@ However, the journey is not easy. Along the way, you will encounter dangerous en
 
   <br><br>
 
-  <img src="https://github.com/user-attachments/assets/d6582251-c726-46bc-a8a6-bab8731b03b2" width="50%" alt="Level1 BuzzFlight">
-  
-  <img src="https://github.com/user-attachments/assets/2fb084d6-6b68-4e01-98d4-55cbc610e037" width="50%" alt="Level1 BuzzFlight">
+  <table>
+    <tr>
+      <td>
+        <img src="https://github.com/user-attachments/assets/d6582251-c726-46bc-a8a6-bab8731b03b2" width="400" alt="Level 1 BuzzFlight">
+      </td>
+      <td>
+        <img src="https://github.com/user-attachments/assets/2fb084d6-6b68-4e01-98d4-55cbc610e037" width="400" alt="Level 2 BuzzFlight">
+      </td>
+    </tr>
+  </table>
 
 </div>
 
