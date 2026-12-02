@@ -1,4 +1,8 @@
-<img width="508" height="258" alt="Captura de pantalla 2026-11-30 225941" src="https://github.com/user-attachments/assets/e25fc174-1e0b-41ec-b179-2c56d1ea717a" />
+<div align="center">
+
+  <img src="https://github.com/user-attachments/assets/1c1e25fb-cc2b-40a7-99f8-6d36bc3f443e" width="100%" alt="Main Menu BuzzFlight">
+
+</div>
 # Bee Game
 
 ## About the Game
@@ -28,11 +32,6 @@ However, the journey is not easy. Along the way, you will encounter dangerous en
 ## Screenshots
 
 <div align="center">
-
-  <img src="https://github.com/user-attachments/assets/1c1e25fb-cc2b-40a7-99f8-6d36bc3f443e" width="100%" alt="Main Menu BuzzFlight">
-
-  <br><br>
-
   <table>
     <tr>
       <td>
@@ -43,7 +42,6 @@ However, the journey is not easy. Along the way, you will encounter dangerous en
       </td>
     </tr>
   </table>
-
 </div>
 
 ## Play the Game
