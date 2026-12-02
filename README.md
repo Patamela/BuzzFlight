@@ -3,7 +3,6 @@
   <img src="https://github.com/user-attachments/assets/1c1e25fb-cc2b-40a7-99f8-6d36bc3f443e" width="100%" alt="Main Menu BuzzFlight">
 
 </div>
-# Bee Game
 
 ## About the Game
 
